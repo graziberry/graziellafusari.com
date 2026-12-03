@@ -10,7 +10,7 @@ import { canonicalRoutes, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Contato",
   description:
-    "Entre em contato pelo WhatsApp ou e-mail para conversar sobre Arquitetura Holística, Perfumaria Natural e Atendimentos Integrativos.",
+    "Entre em contato pelo WhatsApp ou e-mail para conversar sobre Arquitetura Holística, Perfumaria Natural e Terapêutica e Atendimentos Integrativos.",
   path: canonicalRoutes.contact,
 });
 
@@ -61,8 +61,7 @@ export default function ContatoPage() {
               individual. A conversa parte da sua necessidade.
             </p>
             <p>
-              A partir disso, será possível indicar o caminho mais adequado: Consultoria Essencial, Consultoria
-              Completa, Projeto Integral, Atendimentos Integrativos ou Perfumaria Natural.
+              A partir disso, será possível indicar o caminho mais adequado: Consultoria de Arquitetura Holística, Projeto Integral, Atendimentos Integrativos ou Perfumaria Natural e Terapêutica.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <WhatsAppLink

@@ -1,125 +1,54 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
-import { aboutFoundations } from "@/lib/site-content";
+import { aboutStory } from "@/lib/editorial-content";
 import { canonicalRoutes, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Sobre",
-  description:
-    "Conheça Graziella Fusari, arquiteta, perfumista natural e terapeuta de ambientes, com trajetória em sustentabilidade, antroposofia, biofilia e leitura energética dos espaços.",
+  title: "Sobre Graziella Fusari | Arquitetura, Sensibilidade e Espiritualidade",
+  absoluteTitle: true,
+  description: "A trajetória de Graziella Fusari: arquitetura, sensibilidade, Antroposofia, natureza, espiritualidade e cerca de sete anos de estudos em perfumaria natural e terapêutica.",
   path: canonicalRoutes.about,
 });
 
 export default function SobrePage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Sobre Graziella"
-        title="Uma trajetória entre arquitetura, natureza, energia e aroma"
-        subtitle="Sou arquiteta, com pós-graduação em Gestão Ambiental, perfumista natural e terapeuta de ambientes. Meu trabalho reúne técnica, escuta, sustentabilidade e atenção à experiência humana. A Antroposofia participa da minha filosofia de cuidado."
-      />
-
+      <PageHero eyebrow="Minha trajetória" title="Minha história começou muito antes de se tornar trabalho."
+        subtitle="Sensibilidade, espiritualidade, arquitetura e natureza acompanham a maneira como percebo a vida e cuido de pessoas e espaços." />
       <section className="bg-surface py-18 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
-          <div className="relative min-h-[420px] overflow-hidden rounded-card border border-line shadow-soft">
-            <Image
-              src="/hero-interior.webp"
-              alt="Ambiente residencial com luz natural, plantas e materiais acolhedores"
-              fill
-              sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="self-center">
-            <SectionHeading
-              eyebrow="Meu caminho"
-              title="Antes de ser método, esse olhar foi uma forma de viver"
-            />
-            <p className="mt-8 text-sm leading-8 text-light-brown md:text-base">
-              Minha relação com a casa, a natureza e os ambientes sempre foi profunda. A arquitetura me deu a base
-              técnica para compreender espaço, função, forma, luz e materiais. A pós-graduação em Gestão Ambiental
-              ampliou minha consciência sobre sustentabilidade, ciclos naturais e responsabilidade com o ambiente
-              construído. Com o tempo, percebi que não fazia mais sentido separar arquitetura, energia, natureza, aroma
-              e cuidado.
-            </p>
-          </div>
+        <div className="mx-auto max-w-4xl space-y-6 px-5 text-base leading-8 text-light-brown md:px-8 md:text-lg">
+          <p>Minha trajetória não começou com a decisão de reunir técnicas. Desde a infância, a sensibilidade e a
+            espiritualidade fazem parte de como percebo a vida. A Antroposofia, que conheci ainda na adolescência,
+            ampliou minha compreensão do ser humano. A arquitetura me deu fundamentos para projetar e transformar
+            espaços, enquanto os estudos sobre os sentidos, a natureza e as relações entre pessoas e ambientes foram
+            aprofundando esse olhar. A perfumaria natural nasceu também da minha relação intensa com os cheiros e
+            tornou-se um campo próprio de atuação.</p>
+          <p>Hoje, esses percursos convivem na maneira como trabalho. Ao cuidar de ambientes, recorro ao conhecimento
+            técnico da arquitetura e a perspectivas complementares — sem confundir tradição espiritual com comprovação
+            científica. Ao cuidar de pessoas, a perfumaria e os atendimentos integrativos têm seu próprio espaço.</p>
         </div>
       </section>
-
-      <section className="py-18 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-3 md:px-8">
-          <article className="md:col-span-1">
-            <SectionHeading
-              eyebrow="Natureza como raiz"
-              title="A natureza não entra como decoração. Ela orienta o olhar."
-            />
-          </article>
-          <div className="space-y-10 md:col-span-2">
-            <p className="text-sm leading-8 text-light-brown md:text-base">
-              A sustentabilidade, o respeito aos ciclos naturais e a presença da natureza sempre fizeram parte da minha
-              forma de perceber o mundo. Esse caminho se expressa na biofilia, nos materiais naturais, nas plantas, nos
-              aromas botânicos e na busca por ambientes que respeitem a vida e acolham quem os habita.
-            </p>
-            <div className="border-t border-line pt-10">
-              <SectionHeading
-                eyebrow="Antroposofia"
-                title="Uma visão ampliada do ser humano e dos espaços"
-                subtitle="A Antroposofia atravessa minha história pessoal e profissional e participa da minha filosofia de cuidado. Inspira a escuta, o respeito aos ritmos e a atenção à vida, sem ser oferecida como técnica de análise ou de projeto."
-              />
-            </div>
+      {aboutStory.map((section, index) => (
+        <section key={section.eyebrow} className={`py-14 md:py-18 ${index % 2 ? "bg-surface" : ""}`}>
+          <div className="mx-auto grid max-w-7xl gap-7 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-12 md:px-8">
+            <SectionHeading eyebrow={section.eyebrow} title={section.title} />
+            <p className="text-sm leading-8 text-light-brown md:text-base">{section.text}</p>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-brown py-18 text-surface md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
-          <SectionHeading
-            eyebrow="Como tudo se tornou método"
-            title="Arquitetura Holística nasceu da integração entre técnica e sensibilidade"
-            tone="light"
-          />
-          <p className="text-sm leading-8 text-surface/75 md:text-base">
-            Minha formação de arquiteta dialoga com a Neuroarquitetura, a Psicologia Ambiental, a Biofilia, o Feng Shui,
-            a Geobiologia do Habitat e a harmonização energética. Cada uma contribui para observar uma dimensão da
-            experiência de habitar: o corpo, a emoção, a energia, os sentidos, a memória, a funcionalidade e a atmosfera
-            do espaço.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-18 md:py-24">
+        </section>
+      ))}
+      <section className="border-t border-line py-10">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading eyebrow="Fundamentos" title="O que sustenta meu trabalho" />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {aboutFoundations.map((foundation) => (
-              <div key={foundation} className="flex gap-3 rounded-card border border-line bg-surface p-5 shadow-soft">
-                <Check className="mt-0.5 shrink-0 text-terracotta" size={18} />
-                <p className="text-sm font-semibold leading-7 text-brown">{foundation}</p>
-              </div>
-            ))}
-          </div>
+          <Link href={canonicalRoutes.process} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brown underline underline-offset-4">
+            Conheça como trabalho <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
-
-      <section className="bg-surface py-18 md:py-24">
-        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
-          <p className="font-heading text-3xl font-semibold leading-tight text-brown md:text-4xl">
-            Transformar a casa é também transformar a forma como a vida pode acontecer dentro dela.
-          </p>
-        </div>
-      </section>
-
-      <ContactCTA
-        cta="Conversar com Graziella"
-        page="/sobre"
-        service="architecture"
-        whatsappMessageKey="homepage"
-      />
+      <ContactCTA cta="Conversar com Graziella" page="/sobre" service="general" whatsappMessageKey="homepage" />
     </PageShell>
   );
 }

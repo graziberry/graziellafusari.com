@@ -9,12 +9,12 @@ export function SiteFooter() {
         <div>
           <p className="font-heading text-3xl font-semibold text-brown">Graziella Fusari</p>
           <p className="mt-3 max-w-xl text-sm leading-7 text-light-brown">
-            Arquitetura Holística, Perfumaria Natural e Atendimentos Integrativos.
+            Arquitetura Holística • Perfumaria Natural • Atendimentos Integrativos
           </p>
           <p className="mt-2 max-w-xl text-sm leading-7 text-light-brown">{businessData.serviceArea}.</p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-light-brown md:justify-end">
-          {navLinks.map((link) => (
+          {[...navLinks, { href: "/processo/", label: "Como trabalho" }].map((link) => (
             <Link key={link.href} href={link.href} className="transition hover:text-terracotta">
               {link.label}
             </Link>

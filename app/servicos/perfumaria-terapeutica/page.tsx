@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { canonicalRoutes, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Perfumaria Natural",
+  title: "Perfumaria Natural e Terapêutica",
   description:
-    "Perfumaria Natural: criações olfativas independentes para a pessoa e para os ambientes, com matérias-primas naturais e escuta sensível.",
+    "Perfumaria natural e terapêutica com matérias-primas botânicas, composição olfativa, memória e atenção às preferências e sensibilidades individuais.",
   path: canonicalRoutes.perfumery,
   robots: {
     index: false,

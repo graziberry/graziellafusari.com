@@ -4,7 +4,7 @@ import { canonicalRoutes, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Arquitetura Holística",
   description:
-    "Consultoria de arquitetura holística para transformar ambientes com função, beleza, energia e bem-estar.",
+    "Consultoria de Arquitetura Holística e Projeto Integral para integrar funcionalidade, conforto, estética e harmonização dos ambientes.",
   path: canonicalRoutes.architecture,
   robots: {
     index: false,
