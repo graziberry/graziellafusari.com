@@ -1,93 +1,64 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
-import { processDeliverables, processSteps } from "@/lib/site-content";
+import { environmentJourney, personalJourney } from "@/lib/editorial-content";
 import { canonicalRoutes, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Método",
-  description:
-    "Conheça o método de Arquitetura Holística que integra leitura do ambiente, direção sensorial e plano de ação.",
+  title: "Como trabalho",
+  description: "Conheça os percursos independentes para ambientes e para a pessoa: escuta, análise, escolhas consentidas, propostas e orientações conforme cada serviço.",
   path: canonicalRoutes.process,
 });
 
 export default function ProcessoPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Método"
-        title="Um cuidado que começa no espaço e se expande para a vida"
-        subtitle="A leitura do ambiente organiza sinais, sensações e necessidades práticas para criar uma direção clara de transformação."
-      />
-
+      <PageHero eyebrow="Como trabalho" title="Cada pessoa e cada espaço pedem um olhar próprio."
+        subtitle="A conversa inicial ajuda a escolher um percurso. O trabalho com os ambientes e o cuidado individual têm escopos próprios e podem acontecer de forma independente." />
+      {[
+        { eyebrow: "Para ambientes", title: "Da escuta às escolhas de projeto", steps: environmentJourney, href: canonicalRoutes.architecture, cta: "Conhecer Arquitetura Holística" },
+        { eyebrow: "Para a pessoa", title: "Um percurso escolhido com você", steps: personalJourney, href: canonicalRoutes.services, cta: "Conhecer perfumaria e atendimentos" },
+      ].map((journey, index) => (
+        <section key={journey.eyebrow} className={`py-18 md:py-24 ${index === 0 ? "bg-surface" : ""}`}>
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
+            <div>
+              <SectionHeading eyebrow={journey.eyebrow} title={journey.title} />
+              <Link href={journey.href} className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brown underline underline-offset-4">
+                {journey.cta} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <ol className="space-y-7">
+              {journey.steps.map((step, stepIndex) => (
+                <li key={step.title} className="flex gap-4 border-t border-line pt-6 md:gap-6">
+                  <span className="mt-1 shrink-0 text-xs font-bold tracking-widest text-light-brown" aria-hidden="true">{String(stepIndex + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="font-heading text-2xl font-semibold leading-tight text-brown">{step.title}</h3>
+                    <p className="mt-3 text-sm leading-8 text-light-brown md:text-base">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ))}
       <section className="bg-surface py-18 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
-          <SectionHeading
-            eyebrow="Casa → Pessoa → Aroma"
-            title="Beleza, função e energia trabalhando juntas"
-            subtitle="O método observa como a casa comunica, acolhe e influencia. A partir dessa leitura, cada decisão busca mais coerência entre o espaço, quem vive nele e a atmosfera sensorial desejada."
-          />
-          <div className="space-y-5 text-sm leading-8 text-light-brown md:text-base">
-            <p>
-              Não se trata de impor uma estética pronta. O processo parte do que já existe, identifica excessos,
-              bloqueios e possibilidades, e transforma percepção em escolhas aplicáveis.
-            </p>
-            <p>
-              A casa passa a ser vista como reflexo, abrigo e apoio para quem você está se tornando.
-            </p>
+        <div className="mx-auto max-w-4xl px-5 md:px-8">
+          <SectionHeading eyebrow="Antes de começar" title="Clareza sobre a proposta e as entregas" />
+          <div className="mt-7 space-y-5 text-sm leading-8 text-light-brown md:text-base">
+            <p>A harmonização energética integra a Arquitetura Holística, ao lado das decisões de espaço, conforto,
+              funcionalidade, natureza e experiência sensorial. A profundidade de cada análise e a eventual aplicação
+              de práticas tradicionais são combinadas conforme a necessidade, o consentimento e o serviço contratado.</p>
+            <p>A proposta comercial identifica o que será analisado, quais recursos serão usados e quais documentos
+              visuais e orientações serão entregues. Pranchas, detalhamentos e eventual acompanhamento dependem do
+              escopo contratado. Procedimentos ou resultados específicos não são prometidos antes dessa definição.</p>
           </div>
         </div>
       </section>
-
-      <section className="py-18 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Etapas"
-            title="Um método sensível, claro e aplicável"
-            subtitle="Cada etapa traduz percepção em decisão prática para que a transformação aconteça com direção."
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-4">
-            {processSteps.map((step, index) => (
-              <article key={step.title} className="border-t border-line pt-6">
-                <span className="text-sm font-bold text-terracotta">0{index + 1}</span>
-                <step.icon className="mt-6 text-sage" size={28} />
-                <h2 className="mt-4 font-heading text-2xl font-semibold text-brown">{step.title}</h2>
-                <p className="mt-3 text-sm leading-7 text-light-brown">{step.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-surface py-18 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Entregáveis"
-            title="O que pode fazer parte do processo"
-            subtitle="A entrega se adapta ao nível de transformação necessário, sempre com orientações claras para sair da percepção e chegar à ação."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {processDeliverables.map((item) => (
-              <div key={item} className="flex gap-3 rounded-card border border-line bg-cream p-5">
-                <Check className="mt-0.5 shrink-0 text-terracotta" size={18} />
-                <p className="text-sm font-semibold leading-7 text-brown">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ContactCTA
-        text=""
-        cta="Agendar conversa pelo WhatsApp"
-        page="/processo"
-        service="architecture"
-        whatsappMessageKey="architecture"
-        analyticsEvents={["whatsapp_click", "schedule_click"]}
-      />
+      <ContactCTA title="Por onde faz sentido começar?" cta="Conversar sobre o seu momento" page="/processo" service="general" whatsappMessageKey="homepage" />
     </PageShell>
   );
 }

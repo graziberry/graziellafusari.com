@@ -5,7 +5,7 @@ export const SITE_NAME = "Graziella Fusari";
 export const SITE_LOCALE = "pt_BR";
 export const SITE_LANGUAGE = "pt-BR";
 export const DEFAULT_DESCRIPTION =
-  "Arquitetura Holística, Perfumaria Natural e Atendimentos Integrativos por Graziella Fusari: três serviços independentes para cuidar dos espaços e das pessoas.";
+  "Arquitetura Holística com conforto ambiental, experiência sensorial, natureza e harmonização integrada. Perfumaria natural e terapêutica e atendimentos integrativos para pessoas e espaços.";
 export const DEFAULT_OG_IMAGE = "/og-graziella-fusari.png";
 
 export const canonicalRoutes = {
@@ -37,7 +37,7 @@ export const businessData = {
   email: "contato@graziellafusari.com",
   telephone: "+55 11 97621-7579",
   language: SITE_LANGUAGE,
-  serviceArea: "Atendimento online e presencial sob consulta",
+  serviceArea: "Atendimento online e presencial conforme o serviço, a localidade e a disponibilidade",
 } as const;
 
 type MetadataInput = {
@@ -45,18 +45,19 @@ type MetadataInput = {
   description: string;
   path: string;
   robots?: Metadata["robots"];
+  absoluteTitle?: boolean;
 };
 
 export function absoluteUrl(path: string) {
   return new URL(path, SITE_URL).toString();
 }
 
-export function createPageMetadata({ title, description, path, robots }: MetadataInput): Metadata {
+export function createPageMetadata({ title, description, path, robots, absoluteTitle = false }: MetadataInput): Metadata {
   const url = absoluteUrl(path);
   const imageUrl = absoluteUrl(DEFAULT_OG_IMAGE);
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,

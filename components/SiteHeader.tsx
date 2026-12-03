@@ -84,7 +84,7 @@ export function SiteHeader() {
           </span>
           <span className="min-w-0 leading-none">
             <span className="block truncate font-heading text-[1.5rem] font-semibold leading-none text-brown">Graziella Fusari</span>
-            <span className="mt-1 block truncate text-[0.6rem] font-bold uppercase tracking-[0.16em] text-light-brown">Arquitetura holística</span>
+            <span className="mt-1 block max-w-[15rem] text-[0.6rem] font-bold uppercase leading-tight tracking-[0.02em] text-light-brown">Arquitetura Holística e Cuidado Integrativo</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Navegação principal">

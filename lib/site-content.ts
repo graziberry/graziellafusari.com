@@ -1,3 +1,4 @@
+import { architectureOfferings, editorialFaq } from "@/lib/editorial-content";
 import type { LucideIcon } from "lucide-react";
 import {
   Armchair,
@@ -11,7 +12,6 @@ import {
   Map,
   MessageCircle,
   MoveRight,
-  Palette,
   Recycle,
   Sparkles,
   SunMedium,
@@ -52,29 +52,26 @@ export const serviceNavLinks = [
 export const serviceOverviewCards = [
   {
     title: "Arquitetura Holística",
-    summary: "Projetos e consultorias que unem conhecimentos arquitetônicos, humanos, ambientais e sensoriais.",
-    description:
-      "Um olhar profundo para a casa como espaço físico, emocional, energético e sensorial. A consultoria observa função, fluxo, organização, luz, memórias, atmosfera e relação emocional para criar direcionamentos práticos.",
+    summary: "Consultoria de Arquitetura Holística e Projeto Integral, com conforto, funcionalidade e harmonização integrada.",
+    description: "A Consultoria de Arquitetura Holística e o Projeto Integral são orientados pelo conforto, pela funcionalidade, pela experiência sensorial e pela relação entre pessoa e ambiente. Neuroarquitetura, Psicologia Ambiental, Biofilia, Feng Shui, Geobiologia e harmonização energética ampliam essa leitura, com recomendações adequadas a cada projeto, com ou sem reforma.",
     cta: "Conhecer Arquitetura Holística",
     href: serviceRoutes.architecture,
     featured: true,
     icon: Home,
   },
   {
-    title: "Perfumaria Natural",
-    summary: "Aromas naturais e composições olfativas conectadas à pessoa, à casa e à intenção do espaço.",
-    description:
-      "Um serviço independente de criação olfativa com óleos essenciais, tinturas botânicas e matérias-primas naturais, para a pessoa ou para os ambientes.",
-    cta: "Conhecer Perfumaria Natural",
+    title: "Perfumaria Natural e Terapêutica",
+    summary: "Criações e experiências olfativas com matérias-primas botânicas, memória, sensibilidade e expressão pessoal.",
+    description: "Criações e experiências olfativas com matérias-primas botânicas, nas quais o aroma é uma linguagem de memória, sensibilidade e expressão pessoal — para a pessoa e, quando desejado, para os lugares.",
+    cta: "Conhecer Perfumaria",
     href: serviceRoutes.perfumery,
     featured: false,
     icon: Flower2,
   },
   {
     title: "Atendimentos Integrativos",
-    summary: "Sessões individuais de escuta e cuidado, disponíveis independentemente de um projeto para a casa.",
-    description:
-      "Sessões individuais para processos pessoais de escuta, clareza e reorganização interna. Podem ser contratadas de forma independente e não substituem acompanhamento médico ou psicológico.",
+    summary: "Um espaço de atenção individual com recursos de cuidado energético e espiritual escolhidos em conjunto.",
+    description: "Um espaço de atenção individual que pode incluir recursos de cuidado energético e espiritual conforme a necessidade, a formação profissional e a proposta combinada. Não é necessário realizar uma consultoria de arquitetura para participar.",
     cta: "Conhecer Atendimentos",
     href: serviceRoutes.therapy,
     featured: false,
@@ -171,7 +168,7 @@ export const serviceDecisionCards = [
   },
   {
     title: "Quero transformar visual, energia e sensação do ambiente",
-    destination: "Consultoria Completa ou Projeto Integral",
+    destination: "Consultoria de Arquitetura Holística ou Projeto Integral",
     text: "Para quem deseja aprofundar layout, decoração, materiais, atmosfera e funcionalidade.",
     href: serviceRoutes.architecture,
   },
@@ -197,129 +194,30 @@ export const serviceDecisionCards = [
 
 export const serviceComparisonCards = [
   {
-    title: "Consultoria Essencial",
-    forWhom: "Para quem quer melhorar a casa sem reforma.",
-    focus: "leveza, organização, harmonia e ajustes possíveis.",
-  },
-  {
-    title: "Consultoria Completa",
-    forWhom: "Para quem quer transformar estética, energia e sensação dos ambientes.",
-    focus: "ambiente mais bonito, funcional, acolhedor e coerente com você.",
+    title: "Consultoria de Arquitetura Holística",
+    forWhom: "Para quem deseja adequar os ambientes respeitando sua história, suas necessidades e seu momento de vida.",
+    focus: "estética, funcionalidade, conforto e bem-estar, com adequações graduais que respeitam seu orçamento.",
   },
   {
     title: "Projeto Integral",
     forWhom: "Para quem vai reformar, construir ou começar um espaço desde o início.",
-    focus: "transformação profunda com olhar arquitetônico, terapêutico e sensorial.",
+    focus: "projeto arquitetônico ou de interiores com escopo e detalhamento próprios.",
   },
   {
-    title: "Perfumaria Natural",
-    forWhom: "Para quem quer criar uma atmosfera olfativa natural e personalizada.",
-    focus: "aroma, presença, memória e intenção no espaço.",
+    title: "Perfumaria Natural e Terapêutica",
+    forWhom: "Para quem deseja uma criação ou experiência olfativa personalizada.",
+    focus: "matérias-primas botânicas, memória e expressão pessoal.",
   },
   {
     title: "Atendimentos Integrativos",
-    forWhom: "Para quem sente que o cuidado precisa começar pela pessoa.",
-    focus: "clareza, reorganização interna e cuidado energético complementar.",
+    forWhom: "Para quem procura atenção individual e cuidado energético ou espiritual.",
+    focus: "escuta, consentimento e respeito ao momento da pessoa.",
   },
 ];
 
-export const faqItems = [
-  {
-    question: "Arquitetura Holística é a mesma coisa que decoração?",
-    answer:
-      "Não. A decoração pode fazer parte do processo, mas a Arquitetura Holística vai além da estética. Ela observa função, fluxo, organização, luz, energia, memória, sensação e relação emocional com a casa.",
-  },
-  {
-    question: "Preciso reformar minha casa?",
-    answer:
-      "Não necessariamente. A Consultoria Essencial parte do que já existe e propõe ajustes possíveis com móveis, objetos, organização, cores, plantas, aromas e fluxos. Quando há necessidade de mudanças maiores, o Projeto Integral pode ser indicado.",
-  },
-  {
-    question: "Você atende online?",
-    answer:
-      "Sim, alguns processos podem acontecer online ou em formato híbrido. A modalidade ideal depende do tipo de ambiente, da profundidade da transformação e da necessidade da pessoa.",
-  },
-  {
-    question: "Você usa Feng Shui?",
-    answer:
-      "Sim. O Feng Shui participa de uma análise que também considera a formação de arquiteta, a Neuroarquitetura, a Psicologia Ambiental, a Biofilia, a Geobiologia do Habitat e a harmonização energética. A Antroposofia participa da filosofia de cuidado.",
-  },
-  {
-    question: "O que é leitura energética do ambiente?",
-    answer:
-      "É uma escuta sensível do espaço, observando sensação, peso, fluidez, excessos, bloqueios, memórias, usos e pontos que pedem reorganização ou harmonização.",
-  },
-  {
-    question: "A consultoria inclui aroma?",
-    answer:
-      "Pode incluir orientação olfativa ou sugestão de aromas naturais quando isso fizer sentido para a casa e para o momento da pessoa.",
-  },
-  {
-    question: "O atendimento substitui terapia médica ou psicológica?",
-    answer:
-      "Não. O trabalho é integrativo e complementar. Ele não substitui acompanhamento médico, psicológico ou qualquer tratamento profissional de saúde.",
-  },
-  {
-    question: "O que recebo depois da consultoria?",
-    answer:
-      "Você recebe uma direção clara para transformar a casa de acordo com o seu momento, com prioridades e orientações possíveis para começar sem se perder no excesso.",
-  },
-];
+export const faqItems = editorialFaq;
 
-export const architectureServices: Array<{
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  paragraphs?: string[];
-  items: string[];
-  ideal: string;
-  cta: string;
-  featured?: boolean;
-}> = [
-  {
-    icon: Leaf,
-    title: "Consultoria Essencial",
-    description:
-      "Para quem sente que a casa precisa de mais leveza, ordem e harmonia, mas não quer entrar em obra nem fazer grandes mudanças.",
-    paragraphs: [
-      "Para quem sente que a casa precisa de mais leveza, ordem e harmonia, mas não quer entrar em obra nem fazer grandes mudanças.",
-      "A Consultoria Essencial traz um olhar terapêutico para o que já existe, ajudando a perceber o que pode ser ajustado para que o ambiente fique mais acolhedor, fluido e alinhado com o momento de vida da pessoa.",
-      "É uma forma de começar a transformação da casa com clareza, sensibilidade e mudanças possíveis.",
-    ],
-    items: ["Ajustes de uso, circulação e organização", "Orientações ambientais e sensoriais", "Harmonização integrada às recomendações"],
-    ideal: "",
-    cta: "Quero começar pela Consultoria Essencial",
-    featured: true,
-  },
-  {
-    icon: Palette,
-    title: "Consultoria Completa",
-    description:
-      "A Consultoria Completa engloba tudo o que existe na Consultoria Essencial, mas acrescenta a parte de design de interiores.",
-    paragraphs: [
-      "A Consultoria Completa engloba tudo o que existe na Consultoria Essencial, mas acrescenta a parte de design de interiores.",
-      "Ela é indicada para quem quer transformar o ambiente com mais profundidade estética e funcional, mas sem reforma.",
-    ],
-    items: ["Tudo o que faz parte da Consultoria Essencial", "Layout, decoração, cores e materiais", "Harmonização integrada à composição dos ambientes"],
-    ideal: "",
-    cta: "Quero transformar meu ambiente com mais profundidade",
-  },
-  {
-    icon: Home,
-    title: "Projeto Integral",
-    description:
-      "Para quem vai reformar, construir ou criar um espaço desde o início.",
-    paragraphs: [
-      "Para quem vai reformar, construir ou criar um espaço desde o início.",
-      "O Projeto Integral é indicado quando a transformação da casa envolve decisões maiores, como reforma, construção, nova distribuição dos ambientes, materiais, marcenaria, iluminação ou concepção completa de um espaço.",
-      "Nesse serviço, a arquitetura holística entra desde as primeiras escolhas, unindo funcionalidade, estética, energia, sensorialidade e o modo como a pessoa deseja viver.",
-      "É o caminho mais completo para quem quer que o espaço seja pensado com profundidade desde a base.",
-    ],
-    items: ["Concepção e distribuição dos espaços", "Escolhas de materiais, iluminação e marcenaria", "Harmonização considerada desde as primeiras decisões"],
-    ideal: "",
-    cta: "Quero falar sobre um projeto integral",
-  },
-];
+export const architectureServices = architectureOfferings;
 
 export const homePillars = [
   {
@@ -327,7 +225,7 @@ export const homePillars = [
     title: "Arquitetura Holística",
     text: "Um olhar para a casa como espaço vivo, unindo função, beleza, energia e sensorialidade para tornar os ambientes mais conscientes, acolhedores e coerentes com quem vive ali.",
     href: serviceRoutes.architecture,
-    cta: "Conhecer a Consultoria Essencial",
+    cta: "Conhecer a Consultoria de Arquitetura Holística",
     featured: true,
   },
   {

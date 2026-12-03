@@ -8,6 +8,7 @@ type ContactCTAProps = {
   title?: string;
   text?: string;
   cta?: string;
+  secondaryCta?: string;
   page?: string;
   service?: string;
   whatsappMessageKey?: WhatsAppMessageKey;
@@ -15,9 +16,10 @@ type ContactCTAProps = {
 };
 
 export function ContactCTA({
-  title = "Vamos olhar para a sua casa com mais intenção?",
-  text = "Você pode começar de forma simples, com uma Consultoria Essencial, ou aprofundar o processo com uma transformação mais completa do ambiente.",
+  title = "Qual cuidado faz sentido para o seu momento?",
+  text = "Podemos conversar sobre seu espaço, uma criação olfativa ou um atendimento individual. Cada caminho tem sua própria proposta, sem contratação obrigatória de outros serviços.",
   cta = "Agendar conversa pelo WhatsApp",
+  secondaryCta = "Conhecer os serviços",
   page,
   service,
   whatsappMessageKey = "homepage",
@@ -35,7 +37,7 @@ export function ContactCTA({
             eventNames={analyticsEvents}
             tracking={{ page_path: page, service_name: service, cta_label: cta }}
             aria-label={cta}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-7 py-4 text-xs font-bold uppercase tracking-[0.14em] text-surface transition hover:bg-soft-terracotta"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-surface px-7 py-4 text-xs font-bold uppercase leading-6 tracking-[0.14em] text-brown transition hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-surface"
           >
             <MessageCircle size={16} />
             {cta}
@@ -44,7 +46,7 @@ export function ContactCTA({
             href="/servicos"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-surface/30 px-7 py-4 text-xs font-bold uppercase tracking-[0.14em] transition hover:bg-surface/10"
           >
-            Conhecer os serviços
+            {secondaryCta}
             <ArrowRight size={16} />
           </Link>
         </div>
