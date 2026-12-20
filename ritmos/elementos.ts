@@ -54,7 +54,7 @@ export function rodape(){
   return `<footer>
     <div class="envoltura rodape"><div><p><strong>Graziella Fusari</strong> · Arquiteta e urbanista · Perfumista botânica e ancestral</p>
       <p>Atendimento exclusivamente online.</p></div>
-      <div class="redes"><p>${dados.instagram?`<a href="${dados.instagram}">Instagram</a> · `:''}<a href="${getWhatsAppHref()}" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="mailto:${email}">${email}</a></p>
-      <p><a href="/cuidados-e-limites/">Cuidados e limites</a> · © 2026 Graziella Fusari</p></div></div>
+      <div class="redes"><p class="links-contato">${dados.instagram?`<a href="${dados.instagram}" target="_blank" rel="noopener">@graziellafusari</a><span class="separador" aria-hidden="true"> · </span>`:''}<a href="${getWhatsAppHref()}" target="_blank" rel="noopener noreferrer">WhatsApp</a><span class="separador" aria-hidden="true"> · </span><a href="mailto:${email}">${email}</a></p>
+      <p class="links-legais"><a href="/cuidados-e-limites/">Cuidados e limites</a><span class="separador" aria-hidden="true"> · </span><span>© 2026 Graziella Fusari</span></p></div></div>
   </footer>`;
 }

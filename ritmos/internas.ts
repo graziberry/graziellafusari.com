@@ -1,5 +1,5 @@
 import { arte, foto, fotoReal, link, rotulo, wa } from './elementos';
-import { email } from './dados';
+import { dados, email } from './dados';
 
 const almanaque = '/alquimia-dos-ritmos/';
 
@@ -248,6 +248,7 @@ function contato(): string {
         <a href="mailto:${email}">${email}</a>
         <button type="button" class="copiar" data-copiar aria-live="polite">Copiar e-mail</button>
       </div>
+      <p><a href="${dados.instagram}" target="_blank" rel="noopener">@graziellafusari</a></p>
       <p class="pequeno">Atendimento exclusivamente online.</p>
     </div>
   </section>`;

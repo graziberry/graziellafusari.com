@@ -71,8 +71,8 @@ export const destinoAntigo: Record<string,string> = {
 export const dados = {
   preco: "37,00",
   pagamento: "https://pay.hotmart.com/X109054823Y",
-  instagram: "",
-  garantia: "Consulte as condições de garantia no checkout da Hotmart."
+  instagram: "https://www.instagram.com/graziellafusari/",
+  garantia: "Você tem 7 dias de garantia pela Hotmart."
 };
 export const dominio = "https://graziellafusari.com";
 export const compartilhamento = dominio + "/ritmos/arte/compartilhar.jpg";
