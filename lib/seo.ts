@@ -1,165 +1,88 @@
 import type { Metadata } from "next";
+import { compartilhamento, dominio, email, pagina } from "@/ritmos/dados";
+import { whatsappNumber } from "@/lib/whatsapp";
 
-export const SITE_URL = "https://graziellafusari.com";
-export const SITE_NAME = "Graziella Fusari";
-export const SITE_LOCALE = "pt_BR";
-export const SITE_LANGUAGE = "pt-BR";
-export const DEFAULT_DESCRIPTION =
-  "Arquitetura Holística com conforto ambiental, experiência sensorial, natureza e harmonização integrada. Perfumaria natural e terapêutica e atendimentos integrativos para pessoas e espaços.";
-export const DEFAULT_OG_IMAGE = "/og-graziella-fusari.png";
+const siteName = "Graziella Fusari";
+const language = "pt-BR";
 
-export const canonicalRoutes = {
-  home: "/",
-  process: "/processo/",
-  services: "/servicos/",
-  about: "/sobre/",
-  contact: "/contato/",
-  architecture: "/arquitetura-terapeutica/",
-  perfumery: "/perfumaria-terapeutica/",
-  therapy: "/terapias-individuais/",
-} as const;
-
-export const serviceRoutes = {
-  architecture: canonicalRoutes.architecture,
-  perfumery: canonicalRoutes.perfumery,
-  therapy: canonicalRoutes.therapy,
-} as const;
-
-export const duplicateServiceRoutes = {
-  architecture: "/servicos/arquitetura-terapeutica/",
-  perfumery: "/servicos/perfumaria-terapeutica/",
-  therapy: "/servicos/atendimentos-terapeuticos-individuais/",
-} as const;
-
-export const businessData = {
-  name: SITE_NAME,
-  url: SITE_URL,
-  email: "contato@graziellafusari.com",
-  telephone: "+55 11 97621-7579",
-  language: SITE_LANGUAGE,
-  serviceArea: "Atendimento online e presencial conforme o serviço, a localidade e a disponibilidade",
-} as const;
-
-type MetadataInput = {
-  title: string;
-  description: string;
-  path: string;
-  robots?: Metadata["robots"];
-  absoluteTitle?: boolean;
-};
-
-export function absoluteUrl(path: string) {
-  return new URL(path, SITE_URL).toString();
+export function absoluteUrl(path: string): string {
+  return new URL(path, dominio).href;
 }
 
-export function createPageMetadata({ title, description, path, robots, absoluteTitle = false }: MetadataInput): Metadata {
-  const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(DEFAULT_OG_IMAGE);
-
+export function metadados(id: number): Metadata {
+  const { title, description, slug } = pagina(id);
+  const url = absoluteUrl(slug);
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: title },
     description,
-    alternates: {
-      canonical: url,
-    },
+    alternates: { canonical: url },
     openGraph: {
+      type: "website",
+      siteName,
+      locale: "pt_BR",
       title,
       description,
       url,
-      siteName: SITE_NAME,
-      locale: SITE_LOCALE,
-      type: "website",
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: `${SITE_NAME} - Arquitetura Holística`,
-        },
-      ],
+      images: [{
+        url: compartilhamento,
+        width: 1200,
+        height: 630,
+        alt: "A Alquimia dos Ritmos · Graziella Fusari",
+      }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imageUrl],
-    },
-    robots,
+    twitter: { card: "summary_large_image", title, description, images: [compartilhamento] },
   };
 }
 
-export const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: SITE_URL,
-  inLanguage: SITE_LANGUAGE,
-};
-
-export const professionalServiceJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: businessData.name,
-  url: businessData.url,
-  email: businessData.email,
-  telephone: businessData.telephone,
-  areaServed: businessData.serviceArea,
-  inLanguage: businessData.language,
-  description: DEFAULT_DESCRIPTION,
-};
-
-export function createServiceJsonLd({
-  name,
-  description,
-  path,
-}: {
-  name: string;
-  description: string;
-  path: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name,
-    description,
-    url: absoluteUrl(path),
-    provider: {
-      "@type": "ProfessionalService",
-      name: businessData.name,
-      url: businessData.url,
-      email: businessData.email,
-      telephone: businessData.telephone,
-      areaServed: businessData.serviceArea,
+export function dadosEstruturados(id: number): string {
+  const { title, name, description, slug } = pagina(id);
+  const url = absoluteUrl(slug);
+  const site = { "@id": absoluteUrl("/#site") };
+  const autora = { "@id": absoluteUrl("/#graziella") };
+  const paginaWeb = { "@id": url + "#pagina" };
+  const graph: object[] = [
+    {
+      ...site, "@type": "WebSite", url: absoluteUrl("/"), name: siteName,
+      inLanguage: language, publisher: autora,
     },
-    areaServed: businessData.serviceArea,
-    inLanguage: businessData.language,
-  };
-}
-
-export function createBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
-  };
-}
-
-export function createFaqJsonLd(items: Array<{ question: string; answer: string }>) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+    {
+      ...autora, "@type": "Person", name: siteName, url: absoluteUrl(pagina(6).slug),
+      jobTitle: ["Arquiteta e urbanista", "Perfumista botânica e ancestral"],
+    },
+    {
+      "@id": absoluteUrl("/#servicos"), "@type": "ProfessionalService",
+      url: absoluteUrl("/"), name: siteName, description: pagina(1).description,
+      email, telephone: "+" + whatsappNumber,
+    },
+    {
+      ...paginaWeb,
+      "@type": id === 6 ? "AboutPage" : id === 7 ? "ContactPage" : "WebPage",
+      name: title, url, description, image: compartilhamento,
+      inLanguage: language, isPartOf: site, author: autora,
+      ...(id === 1 ? {} : { breadcrumb: { "@id": url + "#caminho" } }),
+    },
+  ];
+  if (id !== 1) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": url + "#caminho",
+      itemListElement: [pagina(1), pagina(id)].map((item, index) => ({
+        "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.slug),
+      })),
+    });
+  }
+  if (id === 2) {
+    graph.push({
+      "@type": "Book", "@id": url + "#almanaque", name: "A Alquimia dos Ritmos",
+      bookFormat: "https://schema.org/EBook", bookEdition: "2027",
+      author: autora, description, url, mainEntityOfPage: paginaWeb, inLanguage: language,
+    });
+  } else if (id >= 3 && id <= 5) {
+    graph.push({
+      "@type": "Service", "@id": url + "#servico", name, description, url,
+      mainEntityOfPage: paginaWeb, provider: { "@id": absoluteUrl("/#servicos") },
+    });
+  }
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+  return json.replace(/</g, "\\u003c");
 }
